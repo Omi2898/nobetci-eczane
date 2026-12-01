@@ -1,0 +1,1 @@
+# Pure Python 3 standard library — no external dependencies required.
