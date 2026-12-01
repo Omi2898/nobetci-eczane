@@ -17,7 +17,7 @@ from typing import Any
 from scrapers import CHAMBERS, get_nearby_pharmacies, search_location
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WEB_DIR = os.path.join(HERE, "web")
+WEB_DIR = os.path.join(HERE, "public")
 CERT_DIR = os.path.join(HERE, ".certs")
 
 HTTP_PORT = int(os.environ.get("ECZANE_HTTP_PORT", "8765"))

@@ -1,0 +1,23 @@
+{
+  "name": "Nöbetçi Eczane",
+  "short_name": "Eczane",
+  "description": "Konumunuza en yakın nöbetçi eczaneyi ilinizin Eczacı Odası üzerinden gösterir.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F8FA",
+  "theme_color": "#D31E2A",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

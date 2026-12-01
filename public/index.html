@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Nöbetçi Eczane</title>
+  <meta name="description" content="Konumunuza en yakın nöbetçi eczaneyi ilinizin Eczacı Odası üzerinden gösterir." />
+  <meta name="theme-color" content="#D31E2A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Nöbetçi Eczane" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">E</div>
+        <div>
+          <h1>Nöbetçi Eczane</h1>
+          <p id="subtitle" class="subtitle">Konum belirleniyor...</p>
+        </div>
+      </div>
+      <button id="btn-gps" class="icon-btn" type="button" aria-label="Konumu Yenile" title="Konumu Yenile">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+          <circle cx="12" cy="12" r="5"/>
+          <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Location Pill Bar -->
+    <section class="location-bar">
+      <button id="btn-change-loc" class="loc-pill" type="button">
+        <span class="loc-pin">📍</span>
+        <span id="loc-text" class="loc-text">Konum aranıyor...</span>
+        <span class="loc-edit">Değiştir</span>
+      </button>
+    </section>
+
+    <!-- PWA Home Screen Hint (only shown in mobile Safari when not standalone) -->
+    <aside id="ios-install-hint" class="install-hint hidden">
+      <div class="install-hint-body">
+        <strong>iPhone Ana Ekranına Ekleyin:</strong> Alt menüden <strong>Paylaş</strong> simgesine dokunup <strong>"Ana Ekrana Ekle"</strong> seçerek normal uygulama gibi kullanabilirsiniz.
+      </div>
+      <button id="btn-close-hint" class="hint-close" type="button" aria-label="Kapat">✕</button>
+    </aside>
+
+    <!-- Main Dynamic Content -->
+    <main id="main-content" class="main-content">
+      <div id="loading-state" class="state-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2>En yakın nöbetçi eczane aranıyor</h2>
+        <p>Bulunduğunuz ilin Eczacı Odası sayfasından güncel liste alınıyor...</p>
+      </div>
+    </main>
+
+    <!-- Footer Source Info -->
+    <footer id="app-footer" class="app-footer hidden">
+      <div id="source-meta" class="source-meta"></div>
+      <p class="safety-note">Acil durumlarda yola çıkmadan önce eczaneyi telefonla arayıp nöbet durumunu teyit etmeniz önerilir.</p>
+    </footer>
+  </div>
+
+  <!-- Bottom Sheet: Manual Location / Province Picker -->
+  <div id="loc-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bottom-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="modal-title">Konum veya İl Seçin</h2>
+        <button id="btn-close-modal" class="icon-btn small" type="button" aria-label="Kapat">✕</button>
+      </div>
+
+      <button id="btn-modal-gps" class="primary-btn full-width" type="button">
+        📍 GPS ile Mevcut Konumumu Kullan
+      </button>
+
+      <div class="divider"><span>veya adres / semt arayın</span></div>
+
+      <form id="search-form" class="search-row">
+        <input id="geo-input" type="search" placeholder="Örn: Kadıköy Moda, Çankaya..." autocomplete="off" />
+        <button type="submit" class="secondary-btn">Ara</button>
+      </form>
+      <div id="geo-results" class="geo-results"></div>
+
+      <div class="divider"><span>veya doğrudan il seçin (81 İl)</span></div>
+
+      <div class="province-select-wrap">
+        <input id="province-filter" type="search" placeholder="İl adı yazın (ör. Bursa, Antalya)..." autocomplete="off" />
+        <div id="province-list" class="province-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

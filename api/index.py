@@ -16,13 +16,13 @@ from server import handle_api_request
 class handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
-        path = parsed.path
         qs = urllib.parse.parse_qs(parsed.query)
+        route_override = qs.pop("__route", [None])[0]
+        path = f"/api/{route_override.lstrip('/')}" if route_override else parsed.path
 
-        # Ensure /api/index?route=... or direct /api/<endpoint> works cleanly
         api_res = handle_api_request(path, qs)
         if api_res is None:
-            api_res = (404, {"error": "Endpoint bulunamadı"})
+            api_res = (404, {"error": f"Endpoint bulunamadı: {path}"})
 
         status, payload = api_res
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
